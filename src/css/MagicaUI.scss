@@ -1,0 +1,353 @@
+$mu-back: white;
+$mu-front: black;
+$mu-primary: blue;
+$mu-secondary: $mu-front;
+$mu-danger: red;
+$mu-success: green;
+
+@mixin reset {
+    color: $mu-front;
+    background-color: $mu-back;
+    margin: 0;
+    padding: 0;
+    border: none;
+    // font-size: inherit;
+    font-size: 16px;
+    font-family: inherit;
+    line-height: normal;
+}
+
+@mixin border {
+    border-width: 2px;
+    border-style: solid;
+    border-color: $mu-front;
+}
+
+@mixin disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@mixin vector-cells {
+    > * {
+        height: 100%;
+        display: table-cell;
+        vertical-align: middle;
+
+        // @if $inner-gap {
+        //     > * {
+        //         width: 100%;
+        //     }
+        // }
+    }
+}
+
+.mu-root {
+    // @include reset;
+
+    .mu-container {
+        @include reset;
+
+        padding-left: 16px;
+        padding-right: 16px;
+        margin: auto;
+    }
+
+    .mu-table {
+        @include reset;
+
+        display: table;
+        width: 100%;
+    }
+
+    .mu-row {
+        @include reset;
+
+        display: table-row;
+    }
+
+    .mu-cell {
+        @include reset;
+
+        display: table-cell;
+        vertical-align: middle;
+    }
+
+    .mu-vector {
+        @include vector-cells;
+    }
+
+    .mu-matrix > * {
+        display: table-row;
+
+        @include vector-cells;
+    }
+
+    .mu-vector, .mu-matrix {
+        @include reset;
+
+        display: table;
+        width: 100%;
+
+        &.mu-gap-table {
+            border-spacing: 8px;
+            // margin: -8px;
+        }
+    }
+
+    .mu-shrink {
+        width: 0;
+    }
+
+    .mu-expand {
+        width: 100%;
+    }
+
+// .mu-theme-default {
+    .mu-card {
+        @include reset;
+        @include border;
+
+        border-color: gray;
+
+        padding: 8px;
+        display: inline-block;
+
+        // *display: inline;
+        // *zoom: 1;
+    }
+
+    .mu-button {
+        @include reset;
+        @include border;
+
+        // color: $mu-front;
+        // background-color: $mu-back;
+
+        // border-width: 2px;
+        // border-style: solid;
+        // border-color: $mu-front;
+
+        // margin: 0;
+        padding: 8px;
+        display: inline-block;
+
+        text-decoration: none;
+        // font-family: inherit;
+        // font-size: inherit;
+
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .mu-button.mu-primary {
+        color: $mu-back;
+        background-color: $mu-primary;
+        border-color: transparent;
+    }
+
+    .mu-button.mu-danger {
+        color: $mu-back;
+        background-color: $mu-danger;
+        border-color: transparent;
+    }
+
+    .mu-button:disabled {
+        @include disabled;
+        // opacity: 0.5;
+        // cursor: not-allowed;
+    }
+
+    .mu-tab {
+        @include reset;
+
+        padding: 8px;
+        display: inline-block;
+
+        border-bottom-width: 2px;
+        border-bottom-style: solid;
+        border-bottom-color: $mu-front;
+    }
+
+    .mu-tab.mu-primary {
+        border-bottom-color: $mu-primary;
+    }
+
+    .mu-input {
+        @include reset;
+        @include border;
+
+        padding: 8px;
+        // width: 100%; // TODO not sure
+    }
+
+    .mu-input:disabled {
+        @include disabled;
+    }
+
+    .mu-select {
+        @include reset;
+        @include border;
+
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    .mu-select:disabled {
+        @include disabled;
+    }
+
+    .mu-small {
+        padding: 4px;
+    }
+
+    .mu-large {
+        padding: 12px;
+    }
+
+    .mu-sticky-top {
+        position: sticky;
+        z-index: 1;
+        top: 0;
+    }
+
+    .mu-sticky-bottom {
+        position: sticky;
+        z-index: 1;
+        bottom: 0;
+    }
+
+    .mu-align-left {
+        text-align: left;
+    }
+
+    .mu-align-center {
+        text-align: center;
+    }
+
+    .mu-align-right {
+        text-align: right;
+    }
+}
+
+.mu-theme-paper {
+    
+
+    .mu-button {
+        border-bottom-left-radius: 15px 255px;
+        border-bottom-right-radius: 225px 15px;
+        border-top-left-radius: 255px 15px;
+        border-top-right-radius: 15px 225px;
+        transition: all 235ms ease 0s;
+        box-shadow: 15px 28px 25px -18px rgba(0, 0, 0, 0.2);
+        transition: all 235ms ease-in-out 0s;
+        color: #41403e;
+        color: var(--primary);
+        border-color: #41403e;
+        border-color: var(--primary);
+        background-color: #41403e;
+        background-color: var(--main-background);
+        align-self: center;
+        background-image: none;
+        border-style: solid;
+        border-width: 2px;
+        cursor: pointer;
+        display: inline-block;
+        font-size: 1rem;
+        outline: none;
+        padding: 0.75rem;
+
+        &.mu-small {
+            transition: all 235ms ease 0s;
+            box-shadow: 10px 19px 17px -13px rgba(0, 0, 0, 0.2);
+            font-size: 0.75rem;
+            padding: 0.5rem;
+        }
+
+        &.mu-large {
+            transition: all 235ms ease 0s;
+            box-shadow: 20px 38px 34px -26px rgba(0, 0, 0, 0.2);
+            font-size: 2rem;
+            padding: 1rem;
+        }
+
+        &:hover {
+            transform: translate3d(0, 2px, 0);
+            box-shadow: 2px 8px 8px -5px rgba(0, 0, 0, 0.3);
+        }
+    }
+
+    .mu-input, .mu-select {
+        color: #41403e;
+        color: var(--primary);
+        border-color: #41403e;
+        border-color: var(--primary);
+        background: transparent;
+        border-bottom-left-radius: 15px 255px;
+        border-bottom-right-radius: 225px 15px;
+        border-style: solid;
+        border-top-left-radius: 255px 15px;
+        border-top-right-radius: 15px 225px;
+        border-width: 2px;
+        display: block;
+        font-size: 1rem;
+        outline: none;
+        padding: 0.5rem;
+
+        &:focus {
+            border-color: #41403e;
+            border-color: var(--secondary);
+            border-style: solid;
+            border-width: 2px;
+        }
+    }
+}
+
+.mu-theme-nes {
+    .mu-input, .mu-select {
+        border-style: solid;
+        border-width: 4px;
+    }
+
+    .mu-input {
+        border-image-repeat: space;
+        border-image-slice: 2;
+        border-image-width: 2;
+        border-image-repeat: stretch;
+        border-image-source: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8" ?><svg version="1.1" width="5" height="5" xmlns="http://www.w3.org/2000/svg"><path d="M2 1 h1 v1 h-1 z M1 2 h1 v1 h-1 z M3 2 h1 v1 h-1 z M2 3 h1 v1 h-1 z" fill="rgb(33,37,41)" /></svg>');
+        border-image-outset: 2;
+        width: calc(100% - 8px);
+        padding: .5rem 1rem;
+        margin: 4px;
+        background-clip: padding-box;
+    }
+
+    .mu-select {
+        border-image-repeat: space;
+        border-image-slice: 2;
+        border-image-width: 2;
+        border-image-repeat: stretch;
+        border-image-source: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8" ?><svg version="1.1" width="5" height="5" xmlns="http://www.w3.org/2000/svg"><path d="M2 1 h1 v1 h-1 z M1 2 h1 v1 h-1 z M3 2 h1 v1 h-1 z M2 3 h1 v1 h-1 z" fill="rgb(33,37,41)" /></svg>');
+        border-image-outset: 2;
+        width: 100%;
+        padding: .5rem 2.5rem .5rem 1rem;
+        cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAzElEQVRYR+2X0Q6AIAhF5f8/2jYXZkwEjNSVvVUjDpcrGgT7FUkI2D9xRfQETwNIiWO85wfINfQUEyxBG2ArsLwC0jioGt5zFcwF4OYDPi/mBYKm4t0U8ATgRm3ThFoAqkhNgWkA0jJLvaOVSs7j3qMnSgXWBMiWPXe94QqMBMBc1VZIvaTu5u5pQewq0EqNZvIEMCmxAawK0DNkay9QmfFNAJUXfgGgUkLaE7j/h8fnASkxHTz0DGIBMCnBeeM7AArpUd3mz2x3C7wADglA8BcWMZhZAAAAAElFTkSuQmCC) 14 0,pointer;
+        border-radius: 0;
+        outline-color: #e7e7e7;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+
+        // &:after {
+        //     width: 3px;
+        //     height: 3px;
+        //     color: #212529;
+        //     box-shadow: 3px 3px,6px 3px,9px 3px,12px 3px,15px 3px,18px 3px,21px 3px,3px 6px,6px 6px,9px 6px,12px 6px,15px 6px,18px 6px,21px 6px,6px 9px,9px 9px,12px 9px,15px 9px,18px 9px,6px 12px,9px 12px,12px 12px,15px 12px,18px 12px,9px 15px,12px 15px,15px 15px,12px 18px;
+        //     position: absolute;
+        //     top: calc(50% - 11px);
+        //     right: 36px;
+        //     pointer-events: none;
+        //     content: "abc";
+        // }
+    }
+}
